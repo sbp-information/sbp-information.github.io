@@ -1,7 +1,7 @@
 // SBP Information: Cloudflare Workers Free + D1 + Firebase Spark Web Push.
 // Private support messages are never included in the push payload.
 import { buildPushPayload } from '@block65/webcrypto-web-push';
-import { kazakhstanClock, dueReminders, reminderPayload, shouldCheckSchedule } from './schedule-reminders.js';
+import { kazakhstanClock } from './schedule-reminders.js';
 import { dueHolidayNotices, holidayNoticePayload } from './holiday-reminders.js';
 
 const PROJECT_ID = 'sbpgroup-toe-26-9-1';
@@ -313,31 +313,6 @@ async function sendSupport(env, item, status) {
   }
   return sent;
 }
-async function sendScheduleReminders(env, clock) {
-  // Read the one authoritative Firestore schedule immediately before sending.
-  // This includes current bell times, cancellations, per-date changes and pauses.
-  if (!shouldCheckSchedule(clock)) return 0;
-  const schedule = await readOne(env, 'schedule', 'main');
-  if (!schedule) throw error('Main Firestore schedule is missing', 503);
-  const reminders = dueReminders(schedule, clock);
-  if (!reminders.length) return 0;
-  const devices = await deviceRows(env);
-  let sent = 0;
-  for (const reminder of reminders) {
-    const now = Date.now();
-    // Morning notifications expire at the first bell. Next-pair reminders
-    // remain relevant briefly after a delayed Cron tick, never after the
-    // lesson is well underway.
-    const deadline = reminder.type === 'first'
-      ? reminder.lesson.range.start : Math.min(reminder.lesson.range.end, reminder.lesson.range.start + 5);
-    const expiresAt = now - now % 60000 + (deadline - clock.minute) * 60000;
-    const ttl = Math.max(1, Math.min(300, Math.floor((expiresAt - now) / 1000)));
-    sent += await deliver(env, devices, reminder.key,
-      device => ({ ...reminderPayload(device, reminder), expiresAt }), {ttl});
-  }
-  return sent;
-}
-
 async function sendHolidayNotices(env, clock) {
   // One daily Firestore read near 18:00 Asia/Almaty. Retries in this window
   // are deduplicated per device by the existing D1 deliveries table.
@@ -370,14 +345,8 @@ async function scheduled(env) {
   const now = Date.now();
   await recordHeartbeat(env, { last_run_at: now });
   let scheduleFailure;
-  try {
-    await sendScheduleReminders(env, clock);
-    if (shouldCheckSchedule(clock)) await recordHeartbeat(env, { last_schedule_ok_at: Date.now() });
-  } catch (err) {
-    scheduleFailure = err;
-    await recordHeartbeat(env, { last_schedule_error_at: Date.now() });
-    console.error('Lesson reminder delivery failed:', err?.message || 'unknown');
-  }
+  // Automatic lesson and class-hour reminders are intentionally disabled.
+  // Keep the minute Cron active for announcements, support replies and holiday notices.
   try { await sendHolidayNotices(env, clock); }
   catch (err) { console.error('Holiday eve reminder delivery failed:', err?.message || 'unknown'); }
 
@@ -415,24 +384,21 @@ async function fetchHandler(request, env) {
   if (request.method === 'GET' && url.pathname === '/health') {
     const configured = !!(env.DB && env.VAPID_PUBLIC_KEY && env.VAPID_PRIVATE_KEY &&
       env.VAPID_SUBJECT && env.FIREBASE_SERVICE_ACCOUNT_JSON);
-    let lastCronAt = null, lastScheduleOkAt = null, cronHealthy = false, scheduleHealthy = false;
+    let lastCronAt = null, cronHealthy = false;
     if (configured) {
       try {
         const heartbeat = await env.DB.prepare(
-          'SELECT last_run_at, last_schedule_ok_at, last_schedule_error_at FROM cron_health WHERE id = 1'
+          'SELECT last_run_at FROM cron_health WHERE id = 1'
         ).first();
         lastCronAt = heartbeat?.last_run_at || null;
-        lastScheduleOkAt = heartbeat?.last_schedule_ok_at || null;
         cronHealthy = typeof lastCronAt === 'number' && lastCronAt > Date.now() - 5 * 60000;
-        scheduleHealthy = typeof lastScheduleOkAt === 'number' &&
-          lastScheduleOkAt >= (heartbeat?.last_schedule_error_at || 0) &&
-          lastScheduleOkAt > Date.now() - 5 * 60000;
       } catch (err) { console.warn('Cron heartbeat lookup failed:', err?.message || 'unknown'); }
     }
-    const clock = kazakhstanClock(new Date());
-    const remindersReady = cronHealthy && (!shouldCheckSchedule(clock) || scheduleHealthy);
+    // Legacy response field is retained for the client status badge; it now
+    // reports background event/support push health, not lesson reminders.
+    const remindersReady = cronHealthy;
     return reply({ service: 'SBP Information Push', configured,
-      cronHealthy, scheduleHealthy, remindersReady, lastCronAt, lastScheduleOkAt }, 200, origin);
+      cronHealthy, remindersReady, lastCronAt }, 200, origin);
   }
   if (request.method === 'GET' && url.pathname === '/config') {
     if (!env.VAPID_PUBLIC_KEY || !env.VAPID_PRIVATE_KEY || !env.DB) return reply({ error: 'Not configured' }, 503, origin);
