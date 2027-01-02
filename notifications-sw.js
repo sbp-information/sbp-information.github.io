@@ -1,5 +1,5 @@
 // SBP Information PWA service worker: fast app-shell caching + Web Push.
-// Build refresh: automatic winter, spring, summer and autumn atmosphere (2027-01-03).
+// Build refresh: align lesson and break timeline columns (2027-01-03).
 const CACHE_NAME = 'sbp-shell-20270103-four-seasons-v1';
 const CACHE_PREFIX = 'sbp-shell-';
 // Precache HTML only once. Navigation fallbacks still support both root and index.html.
@@ -28,7 +28,7 @@ const CORE_ASSETS = [
   './support-state.js?v=20261017-admin-tap-v1',
   './tailwind-local.css?v=20261101-no-violet-v1',
   './sbp-core.css?v=20261102-schedule-theme-v1',
-  './sbp-ui.css?v=20261102-schedule-theme-v1',
+  './sbp-ui.css?v=20270103-schedule-axis-v1',
   './seasonal-theme.js?v=20270103-four-seasons-v1',
   './manifest.webmanifest?v=20261102-brand-launch-v1',
   './sbp-icon-32.png?v=20261031-icons-v1',
