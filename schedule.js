@@ -309,10 +309,11 @@ function scheduleEscape(value) {
 function scheduleParseRange(value) {
     const match = String(value || '').match(/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/);
     if (!match) return null;
-    return {
-        start: Number(match[1]) * 60 + Number(match[2]),
-        end: Number(match[3]) * 60 + Number(match[4])
-    };
+    const start = Number(match[1]) * 60 + Number(match[2]);
+    const end = Number(match[3]) * 60 + Number(match[4]);
+    // Испорченное время (конец раньше начала, дольше 5 часов) не показываем в карточках
+    if (Number(match[2]) > 59 || Number(match[4]) > 59 || end > 1439 || end <= start || end - start > 300) return null;
+    return { start, end };
 }
 
 function scheduleClock(minutes) {
@@ -367,12 +368,10 @@ function updateScheduleReferenceControls() {
 
 function buildScheduleEntries(list) {
     let normalNumber = 0;
-    return (Array.isArray(list) ? list : []).map((item, index) => ({
-        item,
-        index,
-        range: scheduleParseRange(item?.time),
-        number: item?.isClassHour ? 'КЧ' : String(++normalNumber)
-    }));
+    return (Array.isArray(list) ? list : [])
+        .map((item, index) => ({ item, index, range: scheduleParseRange(item?.time) }))
+        .sort((a, b) => (a.range?.start ?? 1440) - (b.range?.start ?? 1440))
+        .map(entry => ({ ...entry, number: entry.item?.isClassHour ? 'КЧ' : String(++normalNumber) }));
 }
 
 function scheduleCurrentState(entries) {
@@ -795,6 +794,8 @@ window.saveScheduleBellEditor = async function() {
     const duration = Math.max(1, Number(document.getElementById('schedule-bell-duration')?.value) || 0);
     if (!list || start === null || !duration) { showToast('Проверьте время начала и длительность пары'); return; }
     const breaks = scheduleBellBreaks();
+    const total = list.reduce((sum, item, i) => sum + scheduleBellLength(i, duration) + (i < list.length - 1 ? (breaks[i] ?? 10) : 0), start);
+    if (total > 1439 || list.some((item, i) => scheduleBellLength(i, duration) > 300)) { showToast('Проверьте минуты: пары выходят за пределы дня'); return; }
     const backup = list.map(cloneScheduleItem);
     let cursor = start, pairIndex = 0;
     list.forEach(item => {
@@ -1472,7 +1473,9 @@ window.saveScheduleLesson = async function() {
     };
     if(!item.subject || !item.time){showToast('Укажите предмет и время');return;}
     const range = scheduleParseRange(item.time);
-    if (!range || range.end <= range.start) { showToast('Конец пары должен быть позже начала'); return; }
+    if (!range) { showToast('Проверьте время: конец позже начала, не дольше 5 часов'); return; }
+    const shiftBy = oldItem && scheduleParseRange(oldItem.time) && document.getElementById('edit-shift')?.checked ? range.end - scheduleParseRange(oldItem.time).end : 0;
+    if (list.slice(editingScheduleIndex + 1).some(next => editingScheduleIndex >= 0 && (scheduleParseRange(next.time)?.end ?? 0) + shiftBy > 1439)) { showToast('Следующие пары выходят за пределы дня'); return; }
     item.time = `${scheduleMinutesToClock(range.start)} - ${scheduleMinutesToClock(range.end)}`;
     const backup = list.map(cloneScheduleItem);
     const oldRange = scheduleParseRange(oldItem?.time);

@@ -3342,10 +3342,10 @@ console.info('[SBP Information] build', window.__SITE_BUILD__);
             const text = String(timeText || '').trim();
             const range = text.match(/(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})/);
             if (range) {
-                return {
-                    start: Number(range[1]) * 60 + Number(range[2]),
-                    end: Number(range[3]) * 60 + Number(range[4])
-                };
+                const start = Number(range[1]) * 60 + Number(range[2]);
+                const end = Number(range[3]) * 60 + Number(range[4]);
+                if (end > 1439 || end <= start || end - start > 300) return null;
+                return { start, end };
             }
             const single = text.match(/(\d{1,2}):(\d{2})/);
             if (!single) return null;
@@ -3364,10 +3364,11 @@ console.info('[SBP Information] build', window.__SITE_BUILD__);
             const source = getScheduleDataForWeek(weekType, date);
             // Class hours are real scheduled activities too: they must keep
             // Home on today and appear as the nearest/current activity.
+            const startOf = item => parseScheduleTimeRange(item.time)?.start ?? 1440;
             return (source[dayKey] || []).filter(item =>
                 !item.cancelled &&
                 item.changeType !== 'cancel'
-            );
+            ).sort((a, b) => startOf(a) - startOf(b));
         }
 
         function getFloorFromRoom(roomText) {
@@ -4237,7 +4238,7 @@ function homeDurationLabel(seconds){
 }
 function homeLiveMetrics(timeText, now=new Date()){
     const range=parseMinutes(timeText);
-    if(!range || range.end<=range.start) return null;
+    if(!range || range.end<=range.start || range.end-range.start>300) return null;
     const startSec=range.start*60;
     const endSec=range.end*60;
     const nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
