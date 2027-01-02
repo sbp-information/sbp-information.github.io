@@ -614,6 +614,36 @@ function buildSubjectCatalog() {
     return [...catalog.values()].sort((a, b) => a.subject.localeCompare(b.subject, 'ru'));
 }
 
+function renderSavedLessonPicker() {
+    const box = document.getElementById('saved-lessons'), search = document.getElementById('saved-search');
+    if (!box || !search || !box.replaceChildren) return;
+    const saved = new Map();
+    collectScheduleItems().forEach(item => {
+        const row = ['subject', 'teacher', 'room'].map(key => String(item?.[key] || '').trim());
+        if (row[0]) saved.set(row.join('|'), row);
+    });
+    const query = search.value.trim().toLocaleLowerCase('ru');
+    const rows = [...saved.values()].filter(row => row.join(' ').toLocaleLowerCase('ru').includes(query))
+        .sort((a, b) => a[0].localeCompare(b[0], 'ru'));
+    box.replaceChildren(...rows.map(([subject, teacher, room]) => {
+        const button = document.createElement('button'), title = document.createElement('b'), info = document.createElement('small');
+        button.type = 'button';
+        title.textContent = translateUI(subject);
+        info.textContent = [teacher, room].filter(Boolean).join(' · ');
+        button.append(title, info);
+        button.onclick = () => {
+            [['edit-subject', translateUI(subject)], ['edit-teacher', teacher], ['edit-room', room]].forEach(([id, value]) => {
+                const input = document.getElementById(id);
+                if (input && !input.readOnly) input.value = value;
+            });
+            box.querySelectorAll('button').forEach(node => node.classList.toggle('picked', node === button));
+            window.onScheduleEditorFieldChanged?.();
+        };
+        return button;
+    }));
+}
+window.renderSavedLessonPicker = renderSavedLessonPicker;
+
 function fillScheduleEditorDatalists() {
     const subjectList = document.getElementById('schedule-subject-list');
     const timeList = document.getElementById('schedule-time-list');
@@ -1406,6 +1436,9 @@ window.openScheduleEditor = function(index) {
     if (sessionStorage.getItem('toe_can_schedule') !== '1') { showToast('Нет права на редактирование расписания'); return; }
     editingScheduleIndex = index;
     fillScheduleEditorDatalists();
+    const savedSearch = document.getElementById('saved-search');
+    if (savedSearch) savedSearch.value = '';
+    renderSavedLessonPicker();
     const item = index >= 0 ? getCurrentScheduleList()[index] : {time:'',breakDuration:'',subject:'',room:'',teacher:'',isClassHour:false,changeType:'normal',changeNote:'',cancelled:false};
     scheduleEditorOriginal = cloneScheduleItem(item);
     scheduleChangeNoteManuallyEdited = false;
