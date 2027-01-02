@@ -2609,6 +2609,7 @@ console.info('[SBP Information] build', window.__SITE_BUILD__);
             }
             const journalTools = document.getElementById('journal-edit-tools');
             if (journalTools) journalTools.classList.toggle('hidden', !journalAllowed);
+            document.getElementById('journal-all-present')?.classList.toggle('hidden', !journalAllowed);
             const manualSave = document.getElementById('manual-save-journal-btn');
             if (manualSave) manualSave.classList.toggle('hidden', !journalAllowed);
             const rosterTools = document.getElementById('roster-admin-tools');
@@ -3325,6 +3326,9 @@ console.info('[SBP Information] build', window.__SITE_BUILD__);
                 return;
             }
             const selectedStudents = getStudentsForDate(selectedDate);
+            // Не затираем уже поставленные отметки без подтверждения
+            if (selectedStudents.some(s => attendanceState[s] && attendanceState[s] !== status)
+                && !confirm(translateUI('Часть студентов уже отмечена иначе. Заменить все отметки?'))) return;
             selectedStudents.forEach(s => {
                 attendanceState[s] = status;
             });

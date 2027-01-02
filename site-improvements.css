@@ -128,3 +128,5 @@ body.sbp-admin-drawer-open { overflow:hidden; }
   html body #sbp-admin-edge { display: none !important; }
 }
 #schedule-pause-status { display: none !important; }
+
+#view-tracker .journal-all-present:not(.hidden) { grid-column: 1 / -1; width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: #0b6bc4; color: #fff; font-weight: 700; }
