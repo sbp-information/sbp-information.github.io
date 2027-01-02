@@ -52,7 +52,7 @@ test('19.26 release, active CSS, script and offline worker versions agree',()=>{
   const block=rel.slice(rel.indexOf("version:'19.26'"),rel.indexOf("version:'19.25'"));
   assert.match(block,/ru:\[/);assert.match(block,/kz:\[/);
   assert.match(html,/step19\.58-season-cycle-2027-01-03-v1/);
-  assert.match(html,/sbp-ui\.css\?v=20261102-schedule-theme-v1/);
-  assert.match(sw,/sbp-ui\.css\?v=20261102-schedule-theme-v1/);
+  assert.match(html,/sbp-ui\.css\?v=20270103-schedule-axis-v1/);
+  assert.match(sw,/sbp-ui\.css\?v=20270103-schedule-axis-v1/);
   assert.match(sw,/sbp-shell-20270103-four-seasons-v1/);
 });
