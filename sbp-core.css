@@ -9257,6 +9257,11 @@ body.sbp-admin-drawer-open { overflow:hidden; }
 }
 @media(prefers-reduced-motion:reduce) { .sbp-admin-sheet { animation:none!important; } }
 
+@media (max-width: 767px) {
+  html body #sbp-admin-edge { display: none !important; }
+}
+#schedule-pause-status { display: none !important; }
+
 /* === dark-mode.css === */
 /* SBP Information 19.09 – cohesive dark appearance for website and installed PWA.
    Scoped to the system-resolved dark mode; light mode is unchanged.
