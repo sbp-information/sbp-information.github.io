@@ -875,7 +875,7 @@
   border-color:rgba(190,211,220,.10)!important;
 }
 @media(prefers-reduced-transparency:reduce) {
-  :root:root body.sbp-redesign :is(
+  :root:root[data-sbp-theme="dark"] body.sbp-redesign :is(
     #view-home .home-ref-group-card,#view-home .home-ref-today,
     #view-home .home-ref-notifications,#view-tracker .journal-ref-panel,
     #view-schedule .schedule-ref-card,#view-roster .roster-person-card,
@@ -888,7 +888,7 @@
   }
 }
 @media(prefers-reduced-motion:reduce) {
-  :root:root body.sbp-redesign :is(
+  :root:root[data-sbp-theme="dark"] body.sbp-redesign :is(
     #view-home .home-ref-group-card,#view-home .home-ref-notifications,
     #view-tracker .journal-ref-panel,#view-schedule .schedule-ref-card,
     #view-roster .roster-person-card
