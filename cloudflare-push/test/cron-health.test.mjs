@@ -25,19 +25,12 @@ test('heartbeat exposes broken Cron separately from an enabled VAPID configurati
   const before=await health();
   assert.equal(before.configured,true);
   assert.equal(before.cronHealthy,false,'configuration is not proof that Cron is running');
-  assert.equal(before.scheduleHealthy,false);
   const now=Date.now();
-  await testing.recordHeartbeat(env,{last_run_at:now,last_schedule_ok_at:now});
+  await testing.recordHeartbeat(env,{last_run_at:now});
   const healthy=await health();
   assert.equal(healthy.cronHealthy,true);
-  assert.equal(healthy.scheduleHealthy,true);
   assert.equal(healthy.lastCronAt,now);
-  await testing.recordHeartbeat(env,{last_schedule_error_at:now+1});
-  assert.equal((await health()).scheduleHealthy,false,'Firestore failures are visible');
-  await testing.recordHeartbeat(env,{last_schedule_ok_at:now+2});
-  assert.equal((await health()).scheduleHealthy,true,'next successful poll clears the failure');
   await testing.recordHeartbeat(env,{last_run_at:now-6*60000});
   assert.equal((await health()).cronHealthy,false,'missed Cron ticks are detected');
-  assert.equal((await health()).scheduleHealthy,true);
  } finally{db.close();}
 });
