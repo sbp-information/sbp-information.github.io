@@ -1,6 +1,6 @@
 // SBP Information PWA service worker: fast app-shell caching + Web Push.
 // Build refresh: automatic winter, spring, summer and autumn atmosphere (2027-01-03).
-const CACHE_NAME = 'sbp-shell-20270102-snow-crystals-v4';
+const CACHE_NAME = 'sbp-shell-20270103-four-seasons-v1';
 const CACHE_PREFIX = 'sbp-shell-';
 // Precache HTML only once. Navigation fallbacks still support both root and index.html.
 const CORE_ASSETS = [
