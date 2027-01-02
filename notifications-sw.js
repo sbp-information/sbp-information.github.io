@@ -1,5 +1,5 @@
 // SBP Information PWA service worker: fast app-shell caching + Web Push.
-const CACHE_NAME = 'sbp-shell-20261103-class-hour-v1';
+const CACHE_NAME = 'sbp-shell-20270102-snow-visibility-v2';
 const CACHE_PREFIX = 'sbp-shell-';
 // Precache HTML only once. Navigation fallbacks still support both root and index.html.
 const CORE_ASSETS = [
@@ -28,7 +28,7 @@ const CORE_ASSETS = [
   './tailwind-local.css?v=20261101-no-violet-v1',
   './sbp-core.css?v=20261102-schedule-theme-v1',
   './sbp-ui.css?v=20261102-schedule-theme-v1',
-  './seasonal-theme.js?v=20270102-seasonal-v1',
+  './seasonal-theme.js?v=20270102-snow-visibility-v2',
   './manifest.webmanifest?v=20261102-brand-launch-v1',
   './sbp-icon-32.png?v=20261031-icons-v1',
   './sbp-icon-180.png?v=20261031-icons-v1',
