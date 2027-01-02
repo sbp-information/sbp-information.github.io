@@ -7,16 +7,17 @@
   const addWinterFlakes = layer => {
     if (layer.dataset.flakesReady === '1') return;
     layer.dataset.flakesReady = '1';
-    const count = 30;
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    const count = mobile ? 24 : 20;
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('span');
       flake.className = 'sbp-season-flake';
-      flake.textContent = i % 4 === 0 ? '❄' : '✻';
-      const x = (i * 37 + 11) % 100;
-      const size = 10 + ((i * 7) % 9);
-      const duration = 13 + ((i * 11) % 17);
-      const delay = -((i * 5) % duration);
-      const opacity = 0.48 + ((i * 13) % 40) / 100;
+      flake.textContent = i % 3 === 0 ? '❅' : '❄';
+      const x = (i * 43 + 7) % 100;
+      const size = mobile ? 11 + ((i * 5) % 6) : 12 + ((i * 7) % 7);
+      const duration = 17 + ((i * 11) % 19);
+      const delay = -((i * 7) % duration);
+      const opacity = mobile ? 0.52 + ((i * 9) % 19) / 100 : 0.34 + ((i * 7) % 16) / 100;
       const staticY = ((i * 29) % 90) + 4;
       flake.style.cssText = `--flake-x:${x}%;--flake-size:${size}px;--flake-duration:${duration}s;--flake-delay:${delay}s;--flake-opacity:${opacity};--flake-static-y:${staticY}vh`;
       layer.appendChild(flake);
@@ -25,12 +26,13 @@
   const applySeason = () => {
     const season = seasonForMonth(new Date().getMonth());
     if (root.dataset.sbpSeason !== season) root.dataset.sbpSeason = season;
-    let layer = document.querySelector('.sbp-seasonal-atmosphere');
+    let layer = root.querySelector(':scope > .sbp-seasonal-atmosphere');
     if (!layer) {
       layer = document.createElement('div');
       layer.className = 'sbp-seasonal-atmosphere';
       layer.setAttribute('aria-hidden', 'true');
-      document.body.prepend(layer);
+      // Keep the effect outside app/body stacking contexts, which can hide it on phones.
+      root.appendChild(layer);
     }
     if (season === 'winter') addWinterFlakes(layer);
     else {
@@ -44,4 +46,15 @@
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) applySeason();
   });
+  window.addEventListener('resize', () => {
+    const layer = root.querySelector(':scope > .sbp-seasonal-atmosphere');
+    if (!layer || seasonForMonth(new Date().getMonth()) !== 'winter') return;
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    if (layer.dataset.flakeMode !== (mobile ? 'mobile' : 'desktop')) {
+      layer.querySelectorAll('.sbp-season-flake').forEach(flake => flake.remove());
+      delete layer.dataset.flakesReady;
+      layer.dataset.flakeMode = mobile ? 'mobile' : 'desktop';
+      addWinterFlakes(layer);
+    }
+  }, { passive:true });
 })();
