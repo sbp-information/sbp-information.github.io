@@ -218,3 +218,4 @@ self.addEventListener('notificationclick', event => {
 
 // 2027-01-01: refresh cached icons and fixes
 // 2027-01-02: journal button
+// 2027-01-02: schedule editors

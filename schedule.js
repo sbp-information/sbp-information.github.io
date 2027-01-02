@@ -682,6 +682,12 @@ window.onScheduleSubjectChanged = function(fromTyping = false) {
     teacherInput.value = match.teacher || '';
 };
 
+window.onScheduleClockChanged = function() {
+    const start = document.getElementById('edit-start').value, end = document.getElementById('edit-end').value;
+    document.getElementById('edit-time').value = start && end ? `${start} - ${end}` : '';
+    window.onScheduleEditorFieldChanged?.();
+};
+
 window.onScheduleTimeChanged = function() {
     const timeInput = document.getElementById('edit-time');
     const breakInput = document.getElementById('edit-break');
@@ -702,6 +708,22 @@ function scheduleClockToMinutes(value) {
     return h >= 0 && h < 24 && m >= 0 && m < 60 ? h * 60 + m : null;
 }
 
+function scheduleBellLength(index, fallback) {
+    const value = Number(document.querySelector?.(`[data-bell-length="${index}"]`)?.value);
+    return value >= 1 ? value : fallback;
+}
+window.fillScheduleBellLengths = function() {
+    const value = document.getElementById('schedule-bell-duration').value;
+    document.querySelectorAll('[data-bell-length]').forEach(input => { input.value = value; });
+    window.renderScheduleBellPreview();
+};
+function scheduleRefreshBreaks(list) {
+    list.forEach((item, index) => {
+        const now = scheduleParseRange(item.time), next = scheduleParseRange(list[index + 1]?.time);
+        if (index === list.length - 1) item.breakDuration = 'Конец занятий';
+        else if (now && next && next.start >= now.end) item.breakDuration = `${next.start - now.end === 20 ? 'Большая перемена' : 'Перемена'}: ${next.start - now.end} мин`;
+    });
+}
 function scheduleBellBreaks() {
     return [...document.querySelectorAll('[data-bell-break]')].map(input => Math.max(0, Number(input.value) || 0));
 }
@@ -710,12 +732,12 @@ window.renderScheduleBellPreview = function() {
     const preview = document.getElementById('schedule-bell-preview');
     const start = scheduleClockToMinutes(document.getElementById('schedule-bell-start')?.value);
     const duration = Math.max(1, Number(document.getElementById('schedule-bell-duration')?.value) || 60);
-    const list = (getCurrentScheduleList() || []).filter(item => !item?.isClassHour);
+    const list = getCurrentScheduleList() || [];
     if (!preview || start === null) return;
     const breaks = scheduleBellBreaks();
     let cursor = start;
     preview.innerHTML = list.map((item, index) => {
-        const finish = cursor + duration;
+        const finish = cursor + scheduleBellLength(index, duration);
         const row = `<div class="flex justify-between gap-3"><span>${index + 1}. ${scheduleEscape(item.subject || 'Пара')}</span><b>${scheduleMinutesToClock(cursor)} – ${scheduleMinutesToClock(finish)}</b></div>`;
         cursor = finish + (breaks[index] ?? 10);
         return row;
@@ -724,16 +746,20 @@ window.renderScheduleBellPreview = function() {
 
 window.openScheduleBellEditor = function() {
     if (sessionStorage.getItem('toe_can_schedule') !== '1') return;
-    const list = (getCurrentScheduleList() || []).filter(item => !item?.isClassHour);
+    const list = getCurrentScheduleList() || [];
     if (!list.length) { showToast('На выбранный день нет пар'); return; }
     const first = scheduleParseRange(list[0]?.time);
     document.getElementById('schedule-bell-start').value = first ? scheduleClock(first.start) : '08:00';
     document.getElementById('schedule-bell-duration').value = first ? Math.max(1, first.end - first.start) : 60;
     const breaks = document.getElementById('schedule-bell-breaks');
-    breaks.innerHTML = list.slice(0, -1).map((item, index) => {
-        const current = String(item?.breakDuration || '').match(/(\d+)/);
+    breaks.innerHTML = list.map((item, index) => {
+        const range = scheduleParseRange(item?.time), next = scheduleParseRange(list[index + 1]?.time);
+        const length = range && range.end > range.start ? range.end - range.start : 60;
+        const field = `<label>${index + 1}. ${scheduleEscape(item.subject || 'Пара')}, мин<input data-bell-length="${index}" type="number" inputmode="numeric" min="1" max="240" value="${length}" oninput="renderScheduleBellPreview()"></label>`;
+        if (index === list.length - 1) return field;
+        const current = range && next && next.start >= range.end ? [null, next.start - range.end] : String(item?.breakDuration || '').match(/(\d+)/);
         const fallback = index === 0 ? 10 : index === 1 ? 20 : 10;
-        return `<label>Перемена после ${index + 1} пары<input data-bell-break type="number" inputmode="numeric" min="0" max="120" value="${current ? Number(current[1]) : fallback}" oninput="renderScheduleBellPreview()"></label>`;
+        return field + `<label>Перемена после ${index + 1} пары<input data-bell-break type="number" inputmode="numeric" min="0" max="120" value="${current ? Number(current[1]) : fallback}" oninput="renderScheduleBellPreview()"></label>`;
     }).join('');
     const modal = document.getElementById('schedule-bell-modal');
     modal.classList.remove('hidden');
@@ -772,12 +798,11 @@ window.saveScheduleBellEditor = async function() {
     const backup = list.map(cloneScheduleItem);
     let cursor = start, pairIndex = 0;
     list.forEach(item => {
-        if (item?.isClassHour) return;
-        const finish = cursor + duration;
+        const finish = cursor + scheduleBellLength(pairIndex, duration);
         const breakMinutes = breaks[pairIndex] ?? 10;
         if (!item.originalTime) item.originalTime = item.time || '';
         item.time = `${scheduleMinutesToClock(cursor)} - ${scheduleMinutesToClock(finish)}`;
-        item.breakDuration = pairIndex === list.filter(x => !x?.isClassHour).length - 1 ? 'Конец занятий' : `${pairIndex === 1 && breakMinutes === 20 ? 'Большая перемена' : 'Перемена'}: ${breakMinutes} мин`;
+        item.breakDuration = pairIndex === list.length - 1 ? 'Конец занятий' : `${pairIndex === 1 && breakMinutes === 20 ? 'Большая перемена' : 'Перемена'}: ${breakMinutes} мин`;
         item.changeType = item.changeType === 'normal' ? 'time' : item.changeType;
         item.changedAt = new Date().toISOString();
         cursor = finish + breakMinutes;
@@ -976,20 +1001,20 @@ window.onScheduleEditorFieldChanged = function() {
 window.onScheduleChangeTypeChanged = function() {
     const type = document.getElementById('edit-change-type')?.value || 'normal';
     const hint = document.getElementById('schedule-change-hint');
-    const fields = ['edit-time', 'edit-break', 'edit-subject', 'edit-room', 'edit-teacher'];
+    const fields = ['edit-time', 'edit-start', 'edit-end', 'edit-shift', 'edit-break', 'edit-subject', 'edit-room', 'edit-teacher'];
     setScheduleEditorReadOnly(fields, false);
 
     let message = 'Можно изменить любые данные пары.';
     if (type === 'room') {
-        setScheduleEditorReadOnly(['edit-time', 'edit-break', 'edit-subject', 'edit-teacher'], true);
+        setScheduleEditorReadOnly(['edit-time', 'edit-start', 'edit-end', 'edit-shift', 'edit-break', 'edit-subject', 'edit-teacher'], true);
         message = 'Изменяется только кабинет. Остальные данные пары защищены от случайного изменения.';
         setTimeout(() => document.getElementById('edit-room')?.focus(), 0);
     } else if (type === 'teacher') {
-        setScheduleEditorReadOnly(['edit-time', 'edit-break', 'edit-subject', 'edit-room'], true);
+        setScheduleEditorReadOnly(['edit-time', 'edit-start', 'edit-end', 'edit-shift', 'edit-break', 'edit-subject', 'edit-room'], true);
         message = 'Изменяется только преподаватель.';
         setTimeout(() => document.getElementById('edit-teacher')?.focus(), 0);
     } else if (type === 'subject') {
-        setScheduleEditorReadOnly(['edit-time', 'edit-break'], true);
+        setScheduleEditorReadOnly(['edit-time', 'edit-start', 'edit-end', 'edit-shift', 'edit-break'], true);
         message = 'Выберите новый предмет — известные кабинет и преподаватель подставятся автоматически.';
         setTimeout(() => document.getElementById('edit-subject')?.focus(), 0);
     } else if (type === 'time') {
@@ -1385,6 +1410,9 @@ window.openScheduleEditor = function(index) {
     scheduleChangeNoteManuallyEdited = false;
     document.getElementById('schedule-editor-title').innerText = index >= 0 ? 'Редактирование пары' : 'Добавление пары';
     document.getElementById('edit-time').value = item.time || '';
+    const opened = scheduleParseRange(item.time);
+    document.getElementById('edit-start').value = opened ? scheduleMinutesToClock(opened.start) : '';
+    document.getElementById('edit-end').value = opened ? scheduleMinutesToClock(opened.end) : '';
     document.getElementById('edit-break').value = translateUI(item.breakDuration || '');
     document.getElementById('edit-subject').value = translateUI(item.subject || '');
     document.getElementById('edit-room').value = item.room || '';
@@ -1443,9 +1471,23 @@ window.saveScheduleLesson = async function() {
         changedAt:changed ? new Date().toISOString() : ''
     };
     if(!item.subject || !item.time){showToast('Укажите предмет и время');return;}
+    const range = scheduleParseRange(item.time);
+    if (!range || range.end <= range.start) { showToast('Конец пары должен быть позже начала'); return; }
+    item.time = `${scheduleMinutesToClock(range.start)} - ${scheduleMinutesToClock(range.end)}`;
+    const backup = list.map(cloneScheduleItem);
+    const oldRange = scheduleParseRange(oldItem?.time);
+    const timeChanged = oldItem && oldItem.time !== item.time;
     if (changeType !== 'normal' && !item.changeNote) item.changeNote = buildScheduleChangeNote(changeType);
     if(editingScheduleIndex>=0) list[editingScheduleIndex]=item; else list.push(item);
     const savedIndex = editingScheduleIndex >= 0 ? editingScheduleIndex : list.length - 1;
+    if (timeChanged && oldRange && document.getElementById('edit-shift')?.checked) {
+        const delta = range.end - oldRange.end;
+        list.slice(savedIndex + 1).forEach(next => {
+            const r = scheduleParseRange(next.time);
+            if (r) next.time = `${scheduleMinutesToClock(r.start + delta)} - ${scheduleMinutesToClock(r.end + delta)}`;
+        });
+    }
+    if (timeChanged) scheduleRefreshBreaks(list);
     const changeEvent = scheduleChangeEvent(oldItem, item, savedIndex);
     try {
         const cloudSaved = await saveScheduleData(changeEvent);
@@ -1459,7 +1501,7 @@ window.saveScheduleLesson = async function() {
                 : (changeType === 'cancel' ? 'Отмена пары сохранена на устройстве' : 'Расписание сохранено на устройстве')
         );
     } catch (e) {
-        if (editingScheduleIndex >= 0) list[editingScheduleIndex] = oldItem; else list.pop();
+        list.splice(0, list.length, ...backup);
         lastScheduleRenderKey = '';
         renderSchedule(currentScheduleDay);
         console.error('Schedule save failed:', e);

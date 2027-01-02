@@ -907,7 +907,7 @@
                 <p class="bell-editor-note">Измените начало первой пары, длительность занятий и перемены. Время всех следующих пар пересчитается автоматически.</p>
                 <div class="bell-editor-fields">
                     <label>Начало первой пары<input id="schedule-bell-start" type="time" oninput="renderScheduleBellPreview()"></label>
-                    <label>Длительность пары, мин<input id="schedule-bell-duration" type="number" inputmode="numeric" min="1" max="240" value="60" oninput="renderScheduleBellPreview()"></label>
+                    <label>Все пары по, мин<input id="schedule-bell-duration" type="number" inputmode="numeric" min="1" max="240" value="60" oninput="fillScheduleBellLengths()"></label>
                 </div>
                 <div id="schedule-bell-breaks" class="bell-editor-fields"></div>
                 <div class="bell-editor-preview-section"><h3>Предпросмотр</h3><div id="schedule-bell-preview"></div></div>
@@ -942,7 +942,7 @@
             </label>
             <div id="schedule-change-hint" class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[10px] text-slate-600">Можно изменить любые данные пары.</div>
             <div class="schedule-editor-time-fields grid grid-cols-2 gap-2">
-                <label class="text-[11px] text-slate-600">Время<input id="edit-time" list="schedule-time-list" onchange="onScheduleTimeChanged();onScheduleEditorFieldChanged()" oninput="onScheduleEditorFieldChanged()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="08:00 - 09:30"></label>
+                <label class="text-[11px] text-slate-600">Время<input id="edit-time" type="hidden"><span class="flex gap-2"><input id="edit-start" type="time" aria-label="Начало" oninput="onScheduleClockChanged()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"><input id="edit-end" type="time" aria-label="Конец" oninput="onScheduleClockChanged()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm"></span><span class="flex items-center gap-2 mt-2"><input id="edit-shift" type="checkbox" checked> <span>Сдвинуть следующие пары</span></span></label>
                 <label class="text-[11px] text-slate-600">Перемена<input id="edit-break" list="schedule-break-list" oninput="onScheduleEditorFieldChanged()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="Перемена: 10 мин"></label>
             </div>
             <label class="block text-[11px] text-slate-600">Предмет<input id="edit-subject" list="schedule-subject-list" onchange="onScheduleSubjectChanged();onScheduleEditorFieldChanged()" oninput="onScheduleSubjectChanged(true);onScheduleEditorFieldChanged()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 text-sm" placeholder="Начните вводить предмет"></label>
