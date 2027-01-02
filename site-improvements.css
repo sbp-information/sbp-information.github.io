@@ -138,3 +138,16 @@ body.sbp-admin-drawer-open { overflow:hidden; }
 #saved-lessons b, #saved-lessons small { display: block; }
 #saved-lessons small { color: #566574; }
 #schedule-editor-modal .schedule-editor-sheet { border-radius: 22px; }
+
+/* лёгкие анимации загрузки */
+#menu-update-button.busy i { animation: sbp-spin .8s linear infinite; }
+#menu-update-button.busy strong::after, #save-status.saving::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 8px; margin-right: 18px; border-radius: 50%; background: #1687d9; box-shadow: 9px 0 #1687d9, 18px 0 #1687d9; animation: sbp-dots .9s ease-in-out infinite; }
+@media (prefers-reduced-motion: no-preference) {
+  .bell-editor-sheet, .schedule-editor-sheet { animation: sbp-rise .22s ease-out; }
+  #saved-lessons button, .journal-all-present { transition: transform .12s, background-color .2s; }
+  #saved-lessons button:active, .journal-all-present:active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) { #menu-update-button.busy i, #menu-update-button.busy strong::after, #save-status.saving::after { animation: none; } }
+@keyframes sbp-spin { to { transform: rotate(360deg); } }
+@keyframes sbp-dots { 50% { transform: translateY(-4px); opacity: .45; } }
+@keyframes sbp-rise { from { opacity: 0; transform: translateY(14px); } }

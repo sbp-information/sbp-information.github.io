@@ -5193,3 +5193,11 @@ initAdminDrawer({
     }
 });
 renderTomorrowChanges();
+
+// Анимация кнопки «Обновить», пока страница загружает новую версию
+document.addEventListener('click', event => {
+    const button = event.target.closest?.('#menu-update-button');
+    if (!button) return;
+    button.classList.add('busy');
+    setTimeout(() => button.classList.remove('busy'), 6000);
+}, true);
