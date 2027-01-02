@@ -286,76 +286,17 @@ html[data-sbp-season="autumn"] .sbp-seasonal-atmosphere::before {
   .sbp-seasonal-atmosphere { opacity:.12; }
 }
 
-/* Refined winter snow: delicate flakes, visible on touch devices without obscuring UI. */
-.sbp-seasonal-atmosphere {
-  position:fixed!important;
-  inset:0!important;
-  width:100vw!important;
-  height:100vh!important;
-  height:100dvh!important;
-  z-index:60!important;
-  overflow:hidden!important;
-  pointer-events:none!important;
-  contain:none!important;
-  opacity:1!important;
-  background:none!important;
-}
-html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::before,
-html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::after {
-  display:none!important;
-  content:none!important;
-}
-.sbp-seasonal-atmosphere .sbp-season-flake {
-  position:absolute;
-  top:-9%;
-  left:var(--flake-x);
-  display:block;
-  color:rgba(111,158,185,.30);
-  font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;
-  font-size:var(--flake-size);
-  font-weight:400;
-  line-height:1;
-  opacity:var(--flake-opacity);
-  pointer-events:none;
-  text-shadow:0 1px 3px rgba(255,255,255,.55);
-  animation:sbp-flake-fall var(--flake-duration) linear var(--flake-delay) infinite;
-  will-change:transform;
-}
-html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake {
-  color:rgba(194,224,240,.58);
-  text-shadow:0 0 5px rgba(150,205,232,.22);
-}
-@keyframes sbp-flake-fall {
-  0% { transform:translate3d(0,-5vh,0) rotate(0deg); }
-  50% { transform:translate3d(15px,52vh,0) rotate(95deg); }
-  100% { transform:translate3d(-9px,112vh,0) rotate(190deg); }
-}
-@media(max-width:767px) {
-  .sbp-seasonal-atmosphere {
-    z-index:60!important;
-    visibility:visible!important;
-    display:block!important;
-    -webkit-transform:translateZ(0);
-    transform:translateZ(0);
-  }
-  .sbp-seasonal-atmosphere .sbp-season-flake {
-    color:rgba(91,145,177,.48);
-    text-shadow:0 1px 3px rgba(255,255,255,.78);
-  }
-  html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake {
-    color:rgba(204,231,246,.68);
-    text-shadow:0 0 5px rgba(150,205,232,.3);
-  }
-}
-@media(prefers-reduced-motion:reduce) {
-  .sbp-seasonal-atmosphere .sbp-season-flake {
-    animation:none!important;
-    top:var(--flake-static-y);
-  }
-}
-@media(prefers-reduced-transparency:reduce) {
-  .sbp-seasonal-atmosphere .sbp-season-flake { opacity:.42!important; }
-}
+/* Winter flakes: fine six-armed snow crystals, subtle on desktop and reliably layered on phones. */
+.sbp-seasonal-atmosphere{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;z-index:9998!important;display:block!important;visibility:visible!important;overflow:hidden!important;pointer-events:none!important;background:transparent!important}
+html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::before,html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::after{display:none!important;content:none!important}
+.sbp-seasonal-atmosphere .sbp-season-flake{position:absolute;top:-8%;left:var(--flake-x);width:var(--flake-size);height:var(--flake-size);display:block;color:rgba(111,158,185,.32);opacity:var(--flake-opacity);pointer-events:none;animation:sbp-flake-fall var(--flake-duration) linear var(--flake-delay) infinite;will-change:transform}
+.sbp-seasonal-atmosphere .sbp-season-flake svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1px rgba(255,255,255,.42))}
+html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake{color:rgba(202,229,243,.48)}
+html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake svg{filter:drop-shadow(0 0 2px rgba(155,205,232,.16))}
+@keyframes sbp-flake-fall{0%{transform:translate3d(0,-6vh,0) rotate(0deg)}50%{transform:translate3d(12px,50vh,0) rotate(90deg)}100%{transform:translate3d(-8px,112vh,0) rotate(180deg)}}
+@media(max-width:767px){.sbp-seasonal-atmosphere{z-index:9998!important}.sbp-seasonal-atmosphere .sbp-season-flake{color:rgba(91,145,177,.34)}html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake{color:rgba(204,231,246,.50)}}
+@media(prefers-reduced-motion:reduce){.sbp-seasonal-atmosphere .sbp-season-flake{animation:none!important;top:var(--flake-static-y)}}
+@media(prefers-reduced-transparency:reduce){.sbp-seasonal-atmosphere .sbp-season-flake{opacity:.30!important}}
 
 
 </style>
@@ -1361,7 +1302,7 @@ html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake {
       })();
     </script>
     <script type="module" src="app.js?v=20261103-class-hour-v1"></script>
-    <script src="seasonal-theme.js?v=20270102-snow-refined-v3" defer></script>
+    <script src="seasonal-theme.js?v=20270102-snow-crystals-v4" defer></script>
 
     <div id="report-preview-modal" onclick="if(event.target===this) closeReportPreview()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
         <div class="report-preview-sheet w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
