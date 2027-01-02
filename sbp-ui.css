@@ -1375,9 +1375,6 @@ background:#343434!important;border-color:var(--sbp-focus)!important;color:var(-
 :root:root:root[data-sbp-theme="dark"] body.sbp-redesign #view-schedule .schedule-ref-week-switch button:is(.active,[aria-selected="true"]) {
 background:#343434!important;border:1px solid var(--sbp-focus)!important;border-radius:10px;
 }
-
-
-
 :root:root body.sbp-redesign {
 --sbp-glass-light:rgba(255,255,255,.68);
 --sbp-glass-strong:rgba(255,255,255,.82);
