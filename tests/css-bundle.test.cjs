@@ -56,7 +56,7 @@ test('PWA caches only required local CSS while keeping original application scri
   assert.ok(assets.includes('./release-data.js?v=20261103-class-hour-v1'));
   assert.ok(assets.includes('./sbp-icon-192.png'));
   assert.ok(!assets.some(asset=>/college-data\.js|college-illustration\.svg/.test(asset)), 'removed college page is not precached');
-  assert.match(worker,/sbp-shell-20261103-class-hour-v1/);
+  assert.match(worker,/sbp-shell-20270102-snow-crystals-v4/);
   assert.match(html,/step19\.57-class-hour-2026-11-03-v1/);
 });
 test('the 19.29 performance release has both RU and KZ descriptions',()=>{
