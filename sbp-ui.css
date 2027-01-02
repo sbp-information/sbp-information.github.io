@@ -610,13 +610,24 @@ filter:brightness(.86);
 
 /* === schedule-break-alignment.css === */
 
+:root:root body.sbp-redesign #view-schedule .schedule-ref-row,
 :root:root body.sbp-redesign #view-schedule .schedule-ref-break{
-grid-template-columns:58px minmax(0,1fr)!important;
+grid-template-columns:52px minmax(0,1fr)!important;
 }
 :root:root body.sbp-redesign #view-schedule .schedule-ref-break-rail{
 display:flex!important;align-items:flex-start!important;justify-content:center!important;
-width:58px!important;min-width:58px!important;
+width:52px!important;min-width:52px!important;
 position:relative!important;
+}
+@media(max-width:420px){
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-row,
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-break{grid-template-columns:44px minmax(0,1fr)!important}
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-break-rail{width:44px!important;min-width:44px!important}
+}
+@media(max-width:350px){
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-row,
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-break{grid-template-columns:40px minmax(0,1fr)!important}
+ :root:root body.sbp-redesign #view-schedule .schedule-ref-break-rail{width:40px!important;min-width:40px!important}
 }
 :root:root body.sbp-redesign #view-schedule .schedule-ref-break-rail::before{
 left:50%!important;right:auto!important;transform:translateX(-50%)!important;
