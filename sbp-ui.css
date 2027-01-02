@@ -986,6 +986,94 @@ padding:14px!important;
 border-radius:18px!important;
 }
 }
+:root:root body.sbp-redesign {
+--sbp-glass-light:rgba(255,255,255,.68);
+--sbp-glass-strong:rgba(255,255,255,.82);
+--sbp-glass-edge:rgba(255,255,255,.72);
+--sbp-glass-shadow:0 12px 34px rgba(31,83,112,.09);
+}
+:root:root body.sbp-redesign :is(
+#view-home .home-ref-group-card,
+#view-home .home-ref-today,
+#view-home .home-ref-notifications,
+#view-tracker .journal-ref-panel,
+#view-schedule .schedule-ref-card,
+#view-roster .roster-person-card,
+#bottom-nav,
+.app-drawer,
+.settings-reference-page,
+#admin-settings-modal .settings-reference-page,
+.notification-panel,
+.help-navigation-panel,
+.release-notes-sheet
+) {
+background:var(--sbp-glass-light)!important;
+background-image:none!important;
+border:1px solid var(--sbp-glass-edge)!important;
+box-shadow:var(--sbp-glass-shadow)!important;
+-webkit-backdrop-filter:blur(16px) saturate(145%);
+backdrop-filter:blur(16px) saturate(145%);
+}
+:root:root body.sbp-redesign #view-home .home-ref-today {
+overflow:hidden!important;
+}
+:root:root body.sbp-redesign #view-home .home-ref-today-head {
+background:rgba(232,247,255,.48)!important;
+border-bottom:1px solid rgba(177,215,234,.42)!important;
+}
+:root:root body.sbp-redesign #view-home #home-day-timeline {
+background:transparent!important;
+}
+:root:root body.sbp-redesign :is(
+#view-home .home-ref-lesson-card:not(.current),
+#view-home .home-ref-break-card:not(.current),
+#view-tracker .journal-student-card,
+#view-schedule .schedule-ref-break-card,
+#view-roster .roster-person-card
+) {
+background:rgba(255,255,255,.58)!important;
+background-image:none!important;
+border-color:rgba(165,205,224,.58)!important;
+box-shadow:0 3px 12px rgba(35,82,105,.045)!important;
+}
+:root:root body.sbp-redesign :is(#bottom-nav,.app-drawer,.settings-reference-page) {
+border-radius:22px!important;
+}
+:root:root body.sbp-redesign #bottom-nav {
+background:rgba(247,252,255,.76)!important;
+}
+:root:root body.sbp-redesign :is(.app-drawer,.settings-reference-page,.help-navigation-panel) {
+background:rgba(248,252,255,.84)!important;
+}
+:root:root body.sbp-redesign :is(
+#view-home .home-ref-group-card,
+#view-home .home-ref-today,
+#view-home .home-ref-notifications,
+#view-tracker .journal-ref-panel,
+#view-schedule .schedule-ref-card,
+#view-roster .roster-person-card
+) {
+border-radius:20px!important;
+}
+:root:root body.sbp-redesign :is(
+#view-home .home-ref-group-card,
+#view-home .home-ref-notifications,
+#view-tracker .journal-ref-panel,
+#view-schedule .schedule-ref-card,
+#view-roster .roster-person-card
+) {
+transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+:root:root body.sbp-redesign :is(
+#view-home .home-ref-group-card,
+#view-home .home-ref-notifications,
+#view-tracker .journal-ref-panel,
+#view-schedule .schedule-ref-card,
+#view-roster .roster-person-card
+):hover {
+box-shadow:0 14px 38px rgba(31,83,112,.12)!important;
+border-color:rgba(135,194,222,.8)!important;
+}
 /* 19.52: charcoal dark UI inspired by the requested quiet black reference.
 LAST UI bundle layer: cancel old bright blue/white !important rules only
 when the operating system selected dark. Light theme is untouched. */
@@ -1374,94 +1462,6 @@ background:#343434!important;border-color:var(--sbp-focus)!important;color:var(-
 :root:root:root[data-sbp-theme="dark"] body.sbp-redesign #view-schedule .schedule-ref-days button.active,
 :root:root:root[data-sbp-theme="dark"] body.sbp-redesign #view-schedule .schedule-ref-week-switch button:is(.active,[aria-selected="true"]) {
 background:#343434!important;border:1px solid var(--sbp-focus)!important;border-radius:10px;
-}
-:root:root body.sbp-redesign {
---sbp-glass-light:rgba(255,255,255,.68);
---sbp-glass-strong:rgba(255,255,255,.82);
---sbp-glass-edge:rgba(255,255,255,.72);
---sbp-glass-shadow:0 12px 34px rgba(31,83,112,.09);
-}
-:root:root body.sbp-redesign :is(
-#view-home .home-ref-group-card,
-#view-home .home-ref-today,
-#view-home .home-ref-notifications,
-#view-tracker .journal-ref-panel,
-#view-schedule .schedule-ref-card,
-#view-roster .roster-person-card,
-#bottom-nav,
-.app-drawer,
-.settings-reference-page,
-#admin-settings-modal .settings-reference-page,
-.notification-panel,
-.help-navigation-panel,
-.release-notes-sheet
-) {
-background:var(--sbp-glass-light)!important;
-background-image:none!important;
-border:1px solid var(--sbp-glass-edge)!important;
-box-shadow:var(--sbp-glass-shadow)!important;
--webkit-backdrop-filter:blur(16px) saturate(145%);
-backdrop-filter:blur(16px) saturate(145%);
-}
-:root:root body.sbp-redesign #view-home .home-ref-today {
-overflow:hidden!important;
-}
-:root:root body.sbp-redesign #view-home .home-ref-today-head {
-background:rgba(232,247,255,.48)!important;
-border-bottom:1px solid rgba(177,215,234,.42)!important;
-}
-:root:root body.sbp-redesign #view-home #home-day-timeline {
-background:transparent!important;
-}
-:root:root body.sbp-redesign :is(
-#view-home .home-ref-lesson-card:not(.current),
-#view-home .home-ref-break-card:not(.current),
-#view-tracker .journal-student-card,
-#view-schedule .schedule-ref-break-card,
-#view-roster .roster-person-card
-) {
-background:rgba(255,255,255,.58)!important;
-background-image:none!important;
-border-color:rgba(165,205,224,.58)!important;
-box-shadow:0 3px 12px rgba(35,82,105,.045)!important;
-}
-:root:root body.sbp-redesign :is(#bottom-nav,.app-drawer,.settings-reference-page) {
-border-radius:22px!important;
-}
-:root:root body.sbp-redesign #bottom-nav {
-background:rgba(247,252,255,.76)!important;
-}
-:root:root body.sbp-redesign :is(.app-drawer,.settings-reference-page,.help-navigation-panel) {
-background:rgba(248,252,255,.84)!important;
-}
-:root:root body.sbp-redesign :is(
-#view-home .home-ref-group-card,
-#view-home .home-ref-today,
-#view-home .home-ref-notifications,
-#view-tracker .journal-ref-panel,
-#view-schedule .schedule-ref-card,
-#view-roster .roster-person-card
-) {
-border-radius:20px!important;
-}
-:root:root body.sbp-redesign :is(
-#view-home .home-ref-group-card,
-#view-home .home-ref-notifications,
-#view-tracker .journal-ref-panel,
-#view-schedule .schedule-ref-card,
-#view-roster .roster-person-card
-) {
-transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease;
-}
-:root:root body.sbp-redesign :is(
-#view-home .home-ref-group-card,
-#view-home .home-ref-notifications,
-#view-tracker .journal-ref-panel,
-#view-schedule .schedule-ref-card,
-#view-roster .roster-person-card
-):hover {
-box-shadow:0 14px 38px rgba(31,83,112,.12)!important;
-border-color:rgba(135,194,222,.8)!important;
 }
 :root:root[data-sbp-theme="dark"] body.sbp-redesign {
 --sbp-glass-light:rgba(31,35,38,.76);
