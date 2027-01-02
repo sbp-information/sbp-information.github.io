@@ -221,3 +221,4 @@ self.addEventListener('notificationclick', event => {
 // 2027-01-02: schedule editors
 // 2027-01-02: time guards
 // 2027-01-02: saved picker, rounding
+// 2027-01-02: revert admin panel styles

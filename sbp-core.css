@@ -9262,7 +9262,7 @@ body.sbp-admin-drawer-open { overflow:hidden; }
 }
 #schedule-pause-status { display: none !important; }
 
-#view-tracker .journal-all-present:not(.hidden) { grid-column: 1 / -1; width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: #0b6bc4; color: #fff; font-weight: 700; }
+#view-tracker .journal-all-present:not(.hidden) { grid-column: 1 / -1; width: 100%; min-height: 40px; border: 1px solid #b9dcf5; border-radius: 12px; background: #eef8ff; color: #0b6bc4; font-weight: 600; }
 
 .saved-picker input { width: 100%; padding: 10px 12px; border: 1px solid #cbd9e6; font-size: 14px; }
 #saved-lessons { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; margin-top: 8px; }
@@ -9270,13 +9270,7 @@ body.sbp-admin-drawer-open { overflow:hidden; }
 #saved-lessons button.picked { border-color: #0b6bc4; background: #dcefff; }
 #saved-lessons b, #saved-lessons small { display: block; }
 #saved-lessons small { color: #566574; }
-/* единые скругления */
-html body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea, .saved-picker input) { border-radius: 12px !important; }
-html body :is(#schedule-editor-modal .schedule-editor-sheet, .bell-editor-sheet, [role="dialog"] > section) { border-radius: 22px !important; }
-html body .sbp-admin-sheet { border-radius: 24px 0 0 24px !important; overflow: hidden; }
-html body .sbp-admin-sheet :is(.sbp-admin-section, #sbp-admin-group-tools > *, #sbp-admin-backup-tools > *) { border-radius: 18px !important; overflow: hidden; }
-html body .sbp-admin-sheet :is(button, .sbp-admin-section-body > div) { border-radius: 12px !important; }
-@media (max-width: 767px) { html body .sbp-admin-sheet { border-radius: 24px !important; } }
+#schedule-editor-modal .schedule-editor-sheet { border-radius: 22px; }
 
 /* === dark-mode.css === */
 /* SBP Information 19.09 – cohesive dark appearance for website and installed PWA.
