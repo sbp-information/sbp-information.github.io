@@ -54,5 +54,5 @@ test('19.26 release, active CSS, script and offline worker versions agree',()=>{
   assert.match(html,/step19\.57-class-hour-2026-11-03-v1/);
   assert.match(html,/sbp-ui\.css\?v=20261102-schedule-theme-v1/);
   assert.match(sw,/sbp-ui\.css\?v=20261102-schedule-theme-v1/);
-  assert.match(sw,/sbp-shell-20261103-class-hour-v1/);
+  assert.match(sw,/sbp-shell-20270102-snow-crystals-v4/);
 });
