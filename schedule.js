@@ -1348,6 +1348,9 @@ export function renderSchedule(dayKey = currentScheduleDay) {
             cancelled ? 'cancelled' : '',
             item.isClassHour ? 'class-hour' : ''
         ].filter(Boolean).join(' ');
+        // Постоянный цвет предмета для полоски слева
+        const hue = [...String(item.subject || '')].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 0);
+        row.style?.setProperty('--subject', `hsl(${hue} 65% 45%)`);
 
         let stateBadge = '';
         if (cancelled) {

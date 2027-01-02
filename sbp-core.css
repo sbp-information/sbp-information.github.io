@@ -8660,6 +8660,24 @@ html body #sbp-admin-edge { display: none !important; }
 @keyframes sbp-spin { to { transform: rotate(360deg); } }
 @keyframes sbp-dots { 50% { transform: translateY(-4px); opacity: .45; } }
 @keyframes sbp-rise { from { opacity: 0; transform: translateY(14px); } }
+html body .schedule-ref-rail { position: relative; }
+html body .schedule-ref-rail::after { content: ""; position: absolute; top: 44px; bottom: -14px; left: 50%; width: 2px; background: rgba(22,135,217,.3); }
+html body .schedule-ref-row:last-child .schedule-ref-rail::after { display: none; }
+html body .schedule-ref-card { border-left: 5px solid var(--subject, #1687d9) !important; }
+html body .schedule-ref-row.past .schedule-ref-card { opacity: .6; }
+html body .schedule-ref-row.current .schedule-ref-card { background: #0b6bc4 !important; }
+html body .schedule-ref-row.current .schedule-ref-card :is(time, .schedule-ref-subject, .schedule-ref-meta, .schedule-ref-meta b, .schedule-ref-meta small, .schedule-ref-meta i, .schedule-now-label) { color: #fff !important; }
+html body .schedule-ref-card time { font-size: 18px !important; font-weight: 700; }
+html body .schedule-ref-subject { font-size: 19px !important; font-weight: 700; }
+html body .schedule-ref-meta { font-size: 13px !important; opacity: .8; }
+html body :is(#home-latest-notification, #roster-container) { display: flex; flex-direction: column; gap: 0 !important; }
+html body :is(#home-latest-notification > *, #roster-container > .roster-person-card) { margin: 0 !important; border-width: 0 0 1px !important; border-radius: 0 !important; box-shadow: none !important; }
+html body :is(#home-latest-notification, #roster-container) > :last-child { border-bottom-width: 0 !important; }
+html body .journal-ref-row .journal-status-btn:not(.selected) { background: rgba(127,140,155,.13) !important; color: #6b7a89 !important; }
+html body .journal-ref-row .journal-status-btn.selected { background: #0b6bc4 !important; color: #fff !important; }
+html body .journal-ref-row .journal-status-btn.selected.present { background: #0d7a4c !important; }
+html body .journal-ref-row .journal-status-btn.selected.sick { background: #b8264a !important; }
+html body .journal-ref-row .journal-status-btn.selected.unexcused { background: #9a5b00 !important; }
 
 /* === dark-mode.css === */
 
