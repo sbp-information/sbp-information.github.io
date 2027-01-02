@@ -49,8 +49,8 @@ test('19.20 RU/KZ release and offline PWA expose the same blue revision', () => 
   const sw = fs.readFileSync(path.join(root, 'notifications-sw.js'), 'utf8');
   const releases = fs.readFileSync(path.join(root, 'release-data.js'), 'utf8');
   const redesign = fs.readFileSync(path.join(root, 'redesign.js'), 'utf8');
-  assert.match(html, /step19\.57-class-hour-2026-11-03-v1/);
-  assert.match(sw, /sbp-shell-20270102-snow-crystals-v4/);
+  assert.match(html, /step19\.58-season-cycle-2027-01-03-v1/);
+  assert.match(sw, /sbp-shell-20270103-four-seasons-v1/);
   assert.doesNotMatch(redesign, /college-illustration/);
   assert.doesNotMatch(sw, /college-illustration/);
   const current = releases.slice(releases.indexOf("version:'19.20'"), releases.indexOf("version:'19.19'"));
