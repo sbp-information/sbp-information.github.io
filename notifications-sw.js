@@ -1,4 +1,5 @@
 // SBP Information PWA service worker: fast app-shell caching + Web Push.
+// Build refresh: winter snow crystal visibility repair (2027-01-03).
 const CACHE_NAME = 'sbp-shell-20270102-snow-crystals-v4';
 const CACHE_PREFIX = 'sbp-shell-';
 // Precache HTML only once. Navigation fallbacks still support both root and index.html.
