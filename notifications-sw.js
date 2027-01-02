@@ -28,7 +28,6 @@ const CORE_ASSETS = [
   './tailwind-local.css?v=20261101-no-violet-v1',
   './sbp-core.css?v=20261102-schedule-theme-v1',
   './sbp-ui.css?v=20261102-schedule-theme-v1',
-  './seasonal-theme.css?v=20270102-seasonal-v1',
   './seasonal-theme.js?v=20270102-seasonal-v1',
   './manifest.webmanifest?v=20261102-brand-launch-v1',
   './sbp-icon-32.png?v=20261031-icons-v1',
