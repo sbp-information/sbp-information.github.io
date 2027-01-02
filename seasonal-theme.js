@@ -1,12 +1,18 @@
-/* SBP Information seasonal atmosphere — winter snow crystals. */
+/* SBP Information seasonal atmosphere — automatic four-season cycle. */
 (() => {
   'use strict';
   const root = document.documentElement;
   const svgNS = 'http://www.w3.org/2000/svg';
-  const isWinter = () => {
+
+  // Northern Hemisphere calendar seasons: every season covers exactly three full months.
+  const getSeason = () => {
     const month = new Date().getMonth();
-    return month === 11 || month <= 1;
+    if (month === 11 || month <= 1) return 'winter'; // December–February
+    if (month >= 2 && month <= 4) return 'spring';   // March–May
+    if (month >= 5 && month <= 7) return 'summer';   // June–August
+    return 'autumn';                                // September–November
   };
+
   const makeCrystal = () => {
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', '0 0 32 32');
@@ -19,6 +25,7 @@
     svg.appendChild(twigs);
     return svg;
   };
+
   const getLayer = () => {
     const host = document.body || root;
     let layer = document.querySelector('.sbp-seasonal-atmosphere');
@@ -30,16 +37,16 @@
     } else if (layer.parentElement !== host && document.body) {
       document.body.appendChild(layer);
     }
-    // Inline critical positioning so the effect survives page-specific CSS.
+    // Keep the atmosphere above page content and below dialogs on every device.
     Object.assign(layer.style, {
       position: 'fixed', inset: '0', width: '100%', height: '100%',
       zIndex: '40', display: 'block', visibility: 'visible',
-      overflow: 'hidden', pointerEvents: 'none', opacity: '1',
-      contain: 'none', background: 'transparent'
+      overflow: 'hidden', pointerEvents: 'none', contain: 'none'
     });
     return layer;
   };
-  const populate = layer => {
+
+  const populateWinter = layer => {
     const mobile = window.matchMedia('(max-width: 767px)').matches;
     const mode = mobile ? 'mobile' : 'desktop';
     if (layer.dataset.flakesReady === '1' && layer.dataset.flakeMode === mode) return;
@@ -61,21 +68,53 @@
       layer.appendChild(flake);
     }
   };
+
   const apply = () => {
-    if (!isWinter()) {
-      document.querySelector('.sbp-seasonal-atmosphere')?.remove();
-      delete root.dataset.sbpSeason;
-      return;
+    const season = getSeason();
+    root.dataset.sbpSeason = season;
+    const layer = getLayer();
+    layer.dataset.season = season;
+
+    if (season === 'winter') {
+      // Preserve the tested crystal treatment in winter only.
+      layer.style.opacity = '1';
+      layer.style.background = 'transparent';
+      populateWinter(layer);
+    } else {
+      // Let the season-specific CSS atmosphere (petals, sunlight, leaves) show.
+      layer.style.removeProperty('opacity');
+      layer.style.removeProperty('background');
+      layer.replaceChildren();
+      delete layer.dataset.flakesReady;
+      delete layer.dataset.flakeMode;
     }
-    root.dataset.sbpSeason = 'winter';
-    populate(getLayer());
   };
+
+  const scheduleSeasonBoundaryCheck = () => {
+    const now = new Date();
+    const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 1);
+    const delay = Math.max(1000, nextMonth.getTime() - now.getTime());
+    window.setTimeout(() => {
+      apply();
+      scheduleSeasonBoundaryCheck();
+    }, delay);
+  };
+
   const start = () => {
     apply();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) apply();
+    });
     window.addEventListener('pageshow', apply);
-    window.addEventListener('resize', apply, { passive: true });
+    window.addEventListener('resize', () => {
+      if (getSeason() === 'winter') apply();
+    }, { passive: true });
+    scheduleSeasonBoundaryCheck();
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
 })();
