@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SBP Information</title>
-    <meta name="app-build" content="step19.57-class-hour-2026-11-03-v1">
+    <meta name="app-build" content="step19.58-season-cycle-2027-01-03-v1">
     <meta name="application-name" content="SBP Information">
     <meta name="apple-mobile-web-app-title" content="SBP Information">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -286,14 +286,17 @@ html[data-sbp-season="autumn"] .sbp-seasonal-atmosphere::before {
   .sbp-seasonal-atmosphere { opacity:.12; }
 }
 
-/* Winter snow crystals: visible but quiet, above page content and below dialogs. */
-.sbp-seasonal-atmosphere {
+/* Keep the tested crystal layer for winter; other seasons use their own CSS atmosphere. */
+html[data-sbp-season="winter"] .sbp-seasonal-atmosphere {
   position:fixed!important; inset:0!important; width:100%!important; height:100%!important;
   z-index:40!important; display:block!important; visibility:visible!important;
   overflow:hidden!important; pointer-events:none!important; opacity:1!important;
   contain:none!important; background:transparent!important;
 }
-.sbp-seasonal-atmosphere::before,.sbp-seasonal-atmosphere::after { display:none!important; content:none!important; }
+html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::before,
+html[data-sbp-season="winter"] .sbp-seasonal-atmosphere::after {
+  display:none!important; content:none!important;
+}
 .sbp-seasonal-atmosphere .sbp-season-flake {
   position:absolute; top:-8%; left:var(--flake-x); width:var(--flake-size); height:var(--flake-size);
   display:block; color:rgba(105,157,190,.62); opacity:var(--flake-opacity);
@@ -1319,7 +1322,7 @@ html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake { color:r
       })();
     </script>
     <script type="module" src="app.js?v=20261103-class-hour-v1"></script>
-    <script src="seasonal-theme.js?v=20270102-snow-crystals-v4" defer></script>
+    <script src="seasonal-theme.js?v=20270103-four-seasons-v1" defer></script>
 
     <div id="report-preview-modal" onclick="if(event.target===this) closeReportPreview()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
         <div class="report-preview-sheet w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
