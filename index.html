@@ -286,6 +286,38 @@ html[data-sbp-season="autumn"] .sbp-seasonal-atmosphere::before {
   .sbp-seasonal-atmosphere { opacity:.12; }
 }
 
+/* Winter visibility: keep the seasonal layer above page surfaces and navigation,
+   but below dialogs. Pointer events remain disabled so every control works. */
+.sbp-seasonal-atmosphere { z-index:70!important; opacity:1!important; }
+html[data-sbp-season="winter"] .sbp-seasonal-atmosphere {
+  background:
+    radial-gradient(ellipse at 0% 0%,rgba(130,190,225,.17),transparent 46%),
+    radial-gradient(ellipse at 100% 8%,rgba(180,220,245,.13),transparent 42%);
+}
+.sbp-seasonal-atmosphere .sbp-season-flake {
+  position:absolute; top:-8%; left:var(--flake-x); z-index:1;
+  display:block; color:#6ca9d0; font-family:Arial,sans-serif;
+  font-size:var(--flake-size); line-height:1;
+  opacity:var(--flake-opacity); pointer-events:none;
+  text-shadow:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(83,151,196,.42);
+  animation:sbp-flake-fall var(--flake-duration) linear var(--flake-delay) infinite;
+  will-change:transform;
+}
+html[data-sbp-theme="dark"] .sbp-seasonal-atmosphere .sbp-season-flake {
+  color:#b9e2fa;text-shadow:0 0 4px rgba(255,255,255,.35),0 0 10px rgba(101,181,224,.55);
+}
+@keyframes sbp-flake-fall {
+  0% { transform:translate3d(0,-4vh,0) rotate(0deg); }
+  50% { transform:translate3d(22px,52vh,0) rotate(150deg); }
+  100% { transform:translate3d(-12px,112vh,0) rotate(320deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .sbp-seasonal-atmosphere .sbp-season-flake { animation:none!important; top:var(--flake-static-y); }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .sbp-seasonal-atmosphere { opacity:1!important; }
+}
+
 </style>
     <link rel="icon" type="image/png" href="sbp-icon-32.png?v=20261031-icons-v1">
     <link rel="apple-touch-icon" href="sbp-icon-180.png?v=20261031-icons-v1">
@@ -1289,7 +1321,7 @@ html[data-sbp-season="autumn"] .sbp-seasonal-atmosphere::before {
       })();
     </script>
     <script type="module" src="app.js?v=20261103-class-hour-v1"></script>
-    <script src="seasonal-theme.js?v=20270102-seasonal-v1" defer></script>
+    <script src="seasonal-theme.js?v=20270102-snow-visibility-v2" defer></script>
 
     <div id="report-preview-modal" onclick="if(event.target===this) closeReportPreview()" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
         <div class="report-preview-sheet w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
