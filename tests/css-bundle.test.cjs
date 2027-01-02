@@ -49,7 +49,7 @@ test('PWA caches only required local CSS while keeping original application scri
   assert.deepEqual(cachedCss.sort(),[
     './tailwind-local.css?v=20261101-no-violet-v1',
     './sbp-core.css?v='+version,
-    './sbp-ui.css?v='+version
+    './sbp-ui.css?v=20270103-schedule-axis-v1'
   ].sort());
   assert.ok(assets.includes('./app.js?v=20261103-class-hour-v1'));
   assert.ok(assets.includes('./release-notes.js?v=20261103-class-hour-v1'));
