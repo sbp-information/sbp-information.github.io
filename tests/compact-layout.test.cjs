@@ -36,13 +36,13 @@ test('compact styles, release history and active PWA build agree',()=>{
  const build=html.match(/<meta name="app-build" content="([^"]+)"/)?.[1];
  assert.ok(version && build?.startsWith('step'),'active build and app script version exist');
  assert.ok(sw.includes(`'./app.js?v=${version}'`),'app script matches PWA precache');
- assert.ok(sw.includes("const CACHE_NAME = 'sbp-shell-20261103-class-hour-v1'"),'PWA cache is revisioned independently of unchanged app.js');
+ assert.ok(sw.includes("const CACHE_NAME = 'sbp-shell-20270102-snow-crystals-v4'"),'PWA cache is revisioned independently of unchanged app.js');
  assert.match(html,/sbp-core\.css\?v=20261102-schedule-theme-v1/);
  assert.match(sw,/sbp-core\.css\?v=20261102-schedule-theme-v1/);
  assert.ok(html.includes('release-notes.js?v=20261103-class-hour-v1'),'release notes use current PWA release');
  assert.ok(sw.includes("'./release-data.js?v=20261103-class-hour-v1'"),'release data uses active PWA version');
- assert.match(release,/version:'19\.10'/);
- const top=release.slice(release.indexOf("version:'19.10'"),release.indexOf("version:'19.09'"));
+ assert.match(release,/version:'19\.57'/);
+ const top=release.slice(release.indexOf("version:'19.57'"),release.indexOf("version:'19.56'"));
  assert.match(top,/ru:\[/);
  assert.match(top,/kz:\[/);
  assert.equal((css.match(/\{/g)||[]).length,(css.match(/\}/g)||[]).length);

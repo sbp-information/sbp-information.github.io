@@ -32,7 +32,7 @@ test('the 19.27 release and offline PWA ship the updated app',()=>{
   assert.match(html,/step19\.57-class-hour-2026-11-03-v1/);
   assert.match(html,/app\.js\?v=20261103-class-hour-v1/);
   assert.match(worker,/app\.js\?v=20261103-class-hour-v1/);
-  assert.match(worker,/sbp-shell-20261103-class-hour-v1/);
+  assert.match(worker,/sbp-shell-20270102-snow-crystals-v4/);
   const releases=read('release-data.js');
   const latest=releases.slice(releases.indexOf("version:'19.27'"),releases.indexOf("version:'19.26'"));
   assert.match(latest,/ru:\[/);assert.match(latest,/kz:\[/);

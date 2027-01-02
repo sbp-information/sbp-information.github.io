@@ -9,7 +9,7 @@ const manifest = JSON.parse(read('manifest.webmanifest'));
 const release = read('release-data.js');
 const build = html.match(/<meta name="app-build" content="([^"]+)"/)?.[1];
 assert.match(build, /^step19\.57-class-hour-2026-11-03-v1$/);
-assert.match(worker, /CACHE_NAME = 'sbp-shell-20261103-class-hour-v1'/);
+assert.match(worker, /CACHE_NAME = 'sbp-shell-20270102-snow-crystals-v4'/);
 assert.match(release, /version:'19\.36',date:'2026-11-01'/);
 assert.match(read('release-notes.js'), /release-data\.js\?v=20261103-class-hour-v1/);
 const core = worker.match(/const CORE_ASSETS = \[([\s\S]*?)\];/)?.[1];
